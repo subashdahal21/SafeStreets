@@ -1,0 +1,1 @@
+SafeStreets is a real-time neighborhood safety platform that puts incident reporting, live maps, and safe route planning directly in the hands of residents. No more scattered Facebook posts or word-of-mouth alerts — SafeStreets centralizes community safety into one accessible tool.
