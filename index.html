@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeStreets — Neighborhood Safety Awareness</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <span class="logo-mark"></span>
+      SafeStreets
+    </div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#livemap">Live Map</a></li>
+      <li><a href="#tips">Safety Tips</a></li>
+      <li><a href="#community">Community</a></li>
+    </ul>
+    <button class="btn-alert" onclick="openReportModal()">Report Incident</button>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Safer Streets Start With Us.</h1>
+      <p>Empowering neighborhoods through real-time alerts, safety education, and community connection. Because every voice makes our block stronger.</p>
+      <div class="hero-buttons">
+        <a href="#livemap" class="btn btn-primary">View Live Map</a>
+        <a href="#livemap" class="btn btn-outline" onclick="setTimeout(()=>switchMode('route'),300)">Plan Safe Route</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><h3>12K+</h3><p>Active Members</p></div>
+        <div class="stat"><h3>98%</h3><p>Faster Alerts</p></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="section-title">
+      <h2>Built for Real Communities</h2>
+      <p>Four powerful tools to keep your neighborhood informed and connected</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">01</div>
+        <h3>Real-Time Alerts</h3>
+        <p>Get instant notifications about incidents in your area, verified by neighbors and local authorities.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">02</div>
+        <h3>Safe Route Planner</h3>
+        <p>Plan trips with confidence. We highlight safe routes in green and warn about risky areas in red.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">03</div>
+        <h3>Educational Hub</h3>
+        <p>Expert safety guides, emergency preparedness, and prevention strategies for every situation.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">04</div>
+        <h3>Community Watch</h3>
+        <p>Join or form a neighborhood watch group. Connect with neighbors who care about safety.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="livemap" class="livemap-section">
+    <div class="section-title">
+      <h2>Live Neighborhood Map</h2>
+      <p>See real-time incidents and plan safe routes — all in one place</p>
+    </div>
+
+    <div class="livemap-container">
+
+      <aside class="map-sidebar">
+        <div class="mode-tabs">
+          <button class="mode-tab active" data-mode="live" onclick="switchMode('live')">
+            Live Reports
+          </button>
+          <button class="mode-tab" data-mode="route" onclick="switchMode('route')">
+            Plan Route
+          </button>
+        </div>
+
+
+<div id="live-panel" class="mode-panel active">
+  <div class="panel-header">
+    <h3>Recent Incidents</h3>
+    <button class="btn-small" onclick="openReportModal()">+ Report</button>
+  </div>
+
+  <div class="filter-chips">
+      <button class="chip active" data-filter="all" onclick="filterIncidents('all')">All</button>
+      <button class="chip" data-filter="verified" onclick="filterIncidents('verified')">Verified</button>
+      <button class="chip" data-filter="danger" onclick="filterIncidents('danger')">High Risk</button>
+  </div>
+
+  <div id="alert-list" class="alert-list-scroll">
+  </div>
+
+  <div id="pagination" class="pagination">
+  </div>
+</div>
+        <div id="route-panel" class="mode-panel">
+          <div class="input-group">
+            <label>Starting Point</label>
+            <input type="text" id="start-input" placeholder="Enter starting location" />
+          </div>
+          <div class="input-group">
+            <label>Destination</label>
+            <input type="text" id="end-input" placeholder="Where do you want to go?" />
+          </div>
+          <button class="btn btn-primary route-btn" onclick="calculateSafeRoute()">
+            Find Safe Route
+          </button>
+          <button class="btn btn-outline route-btn" onclick="useCurrentLocation()">
+            Use My Location
+          </button>
+          <button class="btn btn-text route-btn" onclick="clearRoute()">
+            Clear Route
+          </button>
+
+          <div class="legend">
+            <h4>Safety Legend</h4>
+            <div class="legend-item">
+              <span class="legend-color safe-color"></span>
+              <span>Safe Route</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color warn-color"></span>
+              <span>Caution Zone</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color danger-color"></span>
+              <span>Unsafe Area</span>
+            </div>
+          </div>
+
+          <div id="route-info" class="route-info"></div>
+        </div>
+      </aside>
+
+      <div class="map-wrapper">
+        <div id="map"></div>
+        <div class="map-hint" id="map-hint">
+          Click anywhere on the map to report an incident at that spot
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="section-title">
+      <h2>Safety Tips That Matter</h2>
+      <p>Simple actions, powerful results</p>
+    </div>
+    <div class="tips-grid">
+      <div class="tip">
+        <div class="tip-num">01</div>
+        <h3>Know Your Neighbors</h3>
+        <p>A connected block is a safer block. Exchange numbers with at least 3 neighbors.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-num">02</div>
+        <h3>Light It Up</h3>
+        <p>Motion-sensor lights deter 60% of opportunistic crime around homes.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-num">03</div>
+        <h3>Lock & Check</h3>
+        <p>Make a nightly habit: doors, windows, garage, and car. Every night.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-num">04</div>
+        <h3>Report Early</h3>
+        <p>If something feels off, report it. Small clues prevent bigger incidents.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-num">05</div>
+        <h3>Walk in Groups</h3>
+        <p>Especially at night. Safety in numbers is real and proven.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-num">06</div>
+        <h3>Have an Emergency Plan</h3>
+        <p>Practice with family. Know exits, contacts, and meeting spots.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta" id="community">
+    <h2>Join 12,000+ Neighbors Building Safer Communities</h2>
+    <p>Get weekly safety tips and neighborhood alerts straight to your inbox.</p>
+    <form class="form-row" onsubmit="subscribe(event)">
+      <input type="email" placeholder="your.email@example.com" required>
+      <button class="btn btn-primary" type="submit">Join Now</button>
+    </form>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:white;">
+          <span class="logo-mark"></span>
+          SafeStreets
+        </div>
+        <p class="footer-tagline">Empowering neighborhoods, one alert at a time.</p>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="#">Safety Guides</a>
+        <a href="#">Emergency Contacts</a>
+        <a href="#">Community Watch</a>
+        <a href="#">Crime Statistics</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Partners</a>
+        <a href="#">Press</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <h4>Emergency</h4>
+        <a href="#">Call 911</a>
+        <a href="#">Non-Emergency Line</a>
+        <a href="#">Report Anonymously</a>
+      </div>
+    </div>
+    <div class="copyright">© 2025 SafeStreets — Built for safer communities.</div>
+  </footer>
+
+  <div id="report-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Report an Incident</h2>
+        <button class="modal-close" onclick="closeReportModal()">×</button>
+      </div>
+      <form id="report-form" onsubmit="submitReport(event)">
+        <div class="input-group">
+          <label>Incident Type</label>
+          <select id="report-type" required>
+            <option value="">Select type...</option>
+            <option value="theft">Theft / Burglary</option>
+            <option value="suspicious">Suspicious Activity</option>
+            <option value="vandalism">Vandalism</option>
+            <option value="assault">Assault</option>
+            <option value="lighting">Poor Lighting / Unsafe Area</option>
+            <option value="other">Other Concern</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Severity Level</label>
+          <div class="severity-options">
+            <label class="severity-option">
+              <input type="radio" name="severity" value="warn" required>
+              <span class="severity-warn">Caution</span>
+            </label>
+            <label class="severity-option">
+              <input type="radio" name="severity" value="danger">
+              <span class="severity-danger">Dangerous</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Location</label>
+          <input type="text" id="report-location" placeholder="Address or area name" required>
+          <small class="hint-text">Tip: You can also click directly on the map to set a location</small>
+        </div>
+
+        <div class="input-group">
+          <label>Description</label>
+          <textarea id="report-description" rows="4" placeholder="Describe what happened or what to watch out for..." required></textarea>
+        </div>
+
+        <div class="input-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="report-anonymous" checked>
+            Submit anonymously
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline-dark" onclick="closeReportModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+
+  <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyABAtrZwBUvE1xkasxUmBLbSSUu5t5N6ss&libraries=places,geometry&callback=initMap">
+  </script>
+</body>
+</html>
